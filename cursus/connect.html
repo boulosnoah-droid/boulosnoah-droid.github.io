@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Cursus – Connexion à Claude</title><style>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Cursus – Connexion de ton IA</title><style>
 :root{--bg:#f6f6f4;--card:#fff;--ink:#0b0b0b;--muted:#66665f;--line:#e3e3df}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f5;--muted:#9a9a93;--line:#2c2c2e}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -41,6 +41,34 @@ button.button{border:0;cursor:pointer;font-family:inherit}
 section[id]{scroll-margin-top:16px}
 footer{color:var(--muted);font-size:13px;margin-top:32px;text-align:center}
 h1,h2,p,li{overflow-wrap:break-word;hyphens:auto}
+main.home{max-width:1040px}
+.home h1,.home h2{hyphens:manual;text-wrap:balance}
+.home .hero{text-align:center;padding:36px 0 8px}
+.home .hero h1{font-size:52px;letter-spacing:-1.6px;line-height:1.05;max-width:780px;margin:0 auto 14px}
+.home .hero .lead{font-size:20px;margin:0 auto;max-width:640px}
+.home .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+.button.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.home .hero .note{font-size:14px}
+.shots{display:flex;gap:18px;justify-content:center;margin:34px 0 64px}
+.shots figure{margin:0;flex:0 1 280px}
+.shots img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 20px 50px -24px rgba(0,0,0,.35)}
+h2.big{font-size:32px;letter-spacing:-.8px;text-align:center;margin:0 0 22px;display:block}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 64px}
+.feat{background:var(--card);border-radius:18px;padding:20px}
+.feat svg,section h2 svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.feat b{display:block;margin:10px 0 4px;font-size:17px}.feat span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+section.mac{display:grid;grid-template-columns:1fr 1.6fr;gap:28px;align-items:center;padding:30px;margin:0 0 64px}
+section.mac h2{font-size:28px;letter-spacing:-.6px}
+section.mac img{width:100%;height:auto;display:block;border-radius:12px}
+.plats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 64px}
+.plat{background:var(--card);border-radius:16px;padding:16px;text-decoration:none;display:block}
+.plat b{display:block;font-size:16px}.plat span{color:var(--muted);font-size:14px}
+a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two section{margin:0}
+.more{text-align:center;color:var(--muted);margin:30px 0 0;font-size:15px}
+@media (max-width:860px){.feats{grid-template-columns:1fr 1fr}.plats{grid-template-columns:1fr 1fr}section.mac{grid-template-columns:1fr}.two{grid-template-columns:1fr}.home .hero h1{font-size:40px}}
+@media (max-width:560px){.shots{gap:8px;margin-bottom:44px}.shots figure:nth-child(3){display:none}.feats{grid-template-columns:1fr 1fr;gap:8px}.feat{padding:14px}.feat b{font-size:15px;margin-top:8px}.feat span{font-size:13px}.plats{gap:8px}.plat{padding:12px}.home .hero h1{font-size:34px;letter-spacing:-1px}.home .hero .lead{font-size:17px}h2.big{font-size:26px}section.mac{padding:20px}}
 @media (max-width:560px){.grid{grid-template-columns:1fr 1fr}.toc ol{columns:1}}
 @media (max-width:480px){main{padding:32px 16px 64px}h1{font-size:28px}section{padding:18px}.code{font-size:22px;letter-spacing:2px}.grid{gap:10px}.tile{padding:14px}th:nth-child(3),td:nth-child(3){display:none}}
 
@@ -48,17 +76,17 @@ button.button[disabled]{opacity:.5}.err{color:#b3261e;font-weight:600}.hint{colo
 </style></head>
 <body><main>
 <header><img class="mark" src="logo.png" alt=""><div class="brand">Cursus<small data-t="tag">Devoirs, examens et rappels</small></div></header>
-<h1 data-t="title">Autoriser Claude ?</h1>
+<h1 data-t="title">Autoriser l'accès ?</h1>
 <section id="ask">
-<p><b id="who">Claude</b> <span data-t="wants">demande l'accès à tes devoirs, examens et rappels Cursus : les lire, en ajouter, les modifier, les cocher et les supprimer.</span></p>
+<p><b id="who">Ton IA</b> <span data-t="wants">demande l'accès à tes devoirs, examens et rappels Cursus : les lire, en ajouter, les modifier, les cocher et les supprimer.</span></p>
 <p class="hint"><span data-t="to">Retour vers :</span> <span id="host"></span></p>
-<p id="warn" class="err" hidden data-t="warn">Cette demande renvoie vers un site qui n'est pas un site Claude habituel. N'autorise que si c'est toi qui l'as lancée depuis Claude.</p>
+<p id="warn" class="err" hidden data-t="warn">Cette demande renvoie vers un site qui n'est pas celui d'une IA habituelle (Claude, ChatGPT). N'autorise que si c'est toi qui l'as lancée depuis ton IA.</p>
 <p><button class="button" id="go" data-t="go">Se connecter avec Google et autoriser</button></p>
 <p id="appleRow" hidden><button class="button" id="goApple" data-t="goApple">Se connecter avec Apple et autoriser</button></p>
 <p id="msg" class="hint" role="status"></p>
-<p class="hint" data-t="safe">Tu peux retirer l'accès à tout moment en supprimant le connecteur dans Claude. Rien ne passe par un serveur tiers : le connecteur lit ta base Cursus avec ton propre compte.</p>
+<p class="hint" data-t="safe">Tu peux retirer l'accès à tout moment en supprimant le connecteur dans ton IA. Rien ne passe par un serveur tiers : le connecteur lit ta base Cursus avec ton propre compte.</p>
 </section>
-<section id="invalid" hidden><p data-t="invalid">Ce lien n'est plus valable. Reviens dans Claude et relance la connexion de Cursus.</p></section>
+<section id="invalid" hidden><p data-t="invalid">Ce lien n'est plus valable. Reviens dans ton IA et relance la connexion de Cursus.</p></section>
 <footer><a href="./">Cursus</a></footer>
 </main>
 <script type="module">
@@ -67,9 +95,10 @@ import {getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup} from 'https
 const APPLE_WEB = true;
 // Le jeton n'est envoyé QU'À cette adresse (fixée à la génération du site).
 const SERVER = 'https://cursus.babatos.workers.dev';
-const EN = {tag:'Homework, exams and reminders',title:'Allow Claude?',wants:'is asking for access to your Cursus homework, exams and reminders: read, add, edit, tick and delete them.',
-  to:'Returning to:',warn:'This request returns to a site that is not a usual Claude site. Only allow it if you started it yourself from Claude.',popup:'The sign-in window was blocked. Allow pop-ups for this page, or open this link in your normal browser (Safari, Chrome).',go:'Sign in with Google and allow',goApple:'Sign in with Apple and allow',safe:'You can remove access at any time by deleting the connector in Claude. Nothing goes through a third-party server: the connector reads your Cursus database with your own account.',
-  invalid:'This link is no longer valid. Go back to Claude and start the Cursus connection again.',
+const EN = {tag:'Homework, exams and reminders',title:'Allow access?',wants:'is asking for access to your Cursus homework, exams and reminders: read, add, edit, tick and delete them.',
+  safe:'You can remove access at any time by deleting the connector in your AI. Nothing goes through a third-party server: the connector reads your Cursus data with your own account.',
+  to:'Returning to:',warn:'This request returns to a site that is not a usual AI site (Claude, ChatGPT). Only allow it if you started it yourself from your AI.',popup:'The sign-in window was blocked. Allow pop-ups for this page, or open this link in your normal browser (Safari, Chrome).',go:'Sign in with Google and allow',goApple:'Sign in with Apple and allow',safe:'You can remove access at any time by deleting the connector in Claude. Nothing goes through a third-party server: the connector reads your Cursus database with your own account.',
+  invalid:'This link is no longer valid. Go back to your AI and start the Cursus connection again.',
   working:'Signing in…',noaccess:'This account has no active Cursus access yet: subscribe in the app with this account, or use a promo code, then try again.',
   failed:'Could not sign in. Check your connection and try again.',cancelled:'Sign-in cancelled.'};
 const FR = {popup:"La fenêtre de connexion a été bloquée. Autorise les fenêtres surgissantes pour cette page, ou ouvre ce lien dans ton navigateur habituel (Safari, Chrome).",working:'Connexion…',noaccess:"Ce compte n'a pas encore d'accès actif à Cursus : abonne-toi dans l'app avec ce compte, ou utilise un code promo, puis réessaie.",
@@ -86,7 +115,7 @@ if (req) {
   fetch(SERVER + '/authorize/info', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({req})})
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(i => {
-      document.getElementById('who').textContent = String(i.name || 'Claude').slice(0, 60);
+      document.getElementById('who').textContent = String(i.name || (en ? 'Your AI' : 'Ton IA')).slice(0, 60);
       document.getElementById('host').textContent = String(i.host || '').slice(0, 80);
       if (!i.trusted) document.getElementById('warn').hidden = false;
     })
