@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) ignore les dossiers qui commencent par un point :
+# .well-known doit être publié pour les liens universels (iPhone, Mac) et les
+# App Links (Android) de Cursus.
+include: [".well-known"]

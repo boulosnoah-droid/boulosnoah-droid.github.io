@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.babatos.cursus",
+      "sha256_cert_fingerprints": [
+        "46:C9:70:8F:CF:AC:7C:55:39:5C:35:BB:63:FC:C6:A2:03:75:BF:4E:70:9E:84:C3:B5:B9:06:49:02:7C:A2:83",
+        "6A:74:92:7D:A4:8C:5A:D4:AD:A5:6B:80:BF:77:E4:D7:89:1A:BC:89:56:99:9A:15:A2:13:65:97:43:D9:47:2C"
+      ]
+    }
+  }
+]

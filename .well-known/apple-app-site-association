@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "C7BTYF566F.com.babatos.cursus"
+        ],
+        "components": [
+          {
+            "/": "/cursus/add.html",
+            "comment": "Devoir partagé : ouvre Cursus, formulaire rempli"
+          },
+          {
+            "/": "/cursus/add",
+            "comment": "Même lien sans .html"
+          }
+        ]
+      }
+    ]
+  }
+}

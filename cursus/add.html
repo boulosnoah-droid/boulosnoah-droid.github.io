@@ -71,7 +71,8 @@ a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:560px){.shots{gap:8px;margin-bottom:44px}.shots figure:nth-child(3){display:none}.feats{grid-template-columns:1fr 1fr;gap:8px}.feat{padding:14px}.feat b{font-size:15px;margin-top:8px}.feat span{font-size:13px}.plats{gap:8px}.plat{padding:12px}.home .hero h1{font-size:34px;letter-spacing:-1px}.home .hero .lead{font-size:17px}h2.big{font-size:26px}section.mac{padding:20px}}
 @media (max-width:560px){.grid{grid-template-columns:1fr 1fr}.toc ol{columns:1}}
 @media (max-width:480px){main{padding:32px 16px 64px}h1{font-size:28px}section{padding:18px}.code{font-size:22px;letter-spacing:2px}.grid{gap:10px}.tile{padding:14px}th:nth-child(3),td:nth-child(3){display:none}}
-</style></head>
+</style>
+<script>document.write('<meta name="apple-itunes-app" content="app-id=6816351066, app-argument='+location.href.replace(/"/g,'%22')+'">');</script></head>
 <body><main class="center">
 <header style="justify-content:center"><img class="mark" src="logo.png" alt=""><div class="brand" style="text-align:left">Cursus<small id="tag">Devoirs, examens et rappels</small></div></header>
 <h1 id="title">On t'a partagé un devoir</h1>
@@ -80,6 +81,8 @@ a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
 <p id="what" style="font-size:20px;font-weight:600;margin:6px 0"></p>
 <p id="when" style="margin:0 0 18px"></p>
 <a class="button" id="open" href="#">Ajouter à Cursus</a>
+<p id="inapp" hidden style="margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft,#f2f2f4);font-size:15px;text-align:left"></p>
+<p id="noapp" hidden style="margin:14px 0 0;font-size:15px"></p>
 <p style="margin:12px 0 0"><a id="web" href="#">Ou l'ajouter sur le web (ordinateur)</a></p>
 <p id="how" style="margin-top:18px;color:var(--muted);font-size:15px">Le formulaire s'ouvre déjà rempli : tu n'as plus qu'à vérifier et enregistrer. Pas encore Cursus ? <a href="download.html" id="dl">Télécharger l'app</a>.</p>
 </section>
@@ -105,22 +108,59 @@ a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
   p.set('kind',kind); if(day)p.set('day',day); if(title)p.set('title',title); if(subject)p.set('subject',subject);
   var qs=p.toString()+'&homeWidget';
   var open=document.getElementById('open'), web=document.getElementById('web');
+  var inapp=document.getElementById('inapp'), noapp=document.getElementById('noapp');
+  var ua=navigator.userAgent;
   web.href='app/?add&'+p.toString();
-  // Windows, Linux, Chromebook : pas d'app Cursus à ouvrir → la version web, formulaire rempli.
-  var desktop=!/Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-  if(desktop){open.href=web.href; web.parentNode.style.display='none';}
-  else if(/Android/i.test(navigator.userAgent)){
-    var back=new URL('download.html',location.href).href;
-    open.href='intent://new?'+qs+'#Intent;scheme=cursus;package=com.babatos.cursus;S.browser_fallback_url='+encodeURIComponent(back)+';end';
+  // iPad (iPadOS se présente comme un Mac) : écran tactile → comme l'iPhone.
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+  var mac=!ios&&/Macintosh/i.test(ua);
+  var android=/Android/i.test(ua);
+  var store=ios||mac?'https://apps.apple.com/app/id6816351066':'https://play.google.com/store/apps/details?id=com.babatos.cursus';
+  // Navigateurs intégrés (Snapchat, Instagram, TikTok, Facebook, WhatsApp…) :
+  // ils bloquent souvent les liens qui ouvrent une app.
+  var embedded=/Snapchat|Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|WhatsApp|Line\/|LinkedInApp|Twitter/i.test(ua);
+  if(!ios&&!mac&&!android){
+    // Windows, Linux, Chromebook : pas d'app Cursus à ouvrir → la version web, formulaire rempli.
+    open.href=web.href; web.parentNode.style.display='none';
+  }else if(android){
+    open.href='intent://new?'+qs+'#Intent;scheme=cursus;package=com.babatos.cursus;S.browser_fallback_url='+encodeURIComponent(store)+';end';
+    web.parentNode.style.display='none';
   }else{
     open.href='cursus://new?'+qs;
+    if(ios) web.parentNode.style.display='none';
+    else web.textContent=en?'Or add it on the web':'Ou l\'ajouter sur la version web';
+  }
+  // L'app ne s'est pas ouverte (pas installée, ou lien bloqué) : on le dit et
+  // on propose l'App Store / Google Play (et Safari dans un navigateur intégré).
+  if(ios&&embedded){
+    var safari='x-safari-'+location.href;
+    inapp.innerHTML=en
+      ?'Opened inside another app? Tap <b>⋯</b> then <b>Open in Safari</b>, or <a href="'+safari+'">open this page in Safari</a>.'
+      :'Ouvert dans une autre app (Snapchat, Instagram…) ? Touche <b>⋯</b> puis <b>Ouvrir dans Safari</b>, ou <a href="'+safari+'">ouvre cette page dans Safari</a>.';
+    inapp.hidden=false;
+  }
+  if(ios||mac){
+    open.addEventListener('click',function(){
+      var left=false;
+      function gone(){left=true;}
+      document.addEventListener('visibilitychange',gone,{once:true});
+      window.addEventListener('pagehide',gone,{once:true});
+      window.addEventListener('blur',gone,{once:true});
+      setTimeout(function(){
+        if(left||document.hidden) return;
+        noapp.innerHTML=en
+          ?'Nothing opened? <a href="'+store+'">Get Cursus on the App Store</a>'+(mac?' or use the web version below.':'.')
+          :'Rien ne s\'ouvre ? <a href="'+store+'">Installe Cursus depuis l\'App Store</a>'+(mac?' ou utilise la version web ci-dessous.':'.');
+        noapp.hidden=false;
+      },1600);
+    });
   }
   if(en){
     document.documentElement.lang='en';
     document.getElementById('tag').textContent='Homework, exams and reminders';
     document.getElementById('title').textContent='Someone shared homework with you';
     open.textContent='Add to Cursus';
-    web.textContent='Or add it on the web (computer)';
+    web.textContent=mac?'Or add it on the web':'Or add it on the web (computer)';
     document.getElementById('how').innerHTML='The form opens already filled in: just check it and save. No Cursus yet? <a href="en/download.html">Download the app</a>.';
     document.getElementById('home').href='en/';
   }
