@@ -1,6 +1,6 @@
 {
  "title": "Política de privacidad",
- "updated": "7 de octubre de 2026",
+ "updated": "11 de diciembre de 2026",
  "lead": "Cursus está hecho para ayudarte a organizarte, no para recoger tus datos. Aquí tienes, de forma sencilla, qué se guarda, dónde y por qué.",
  "tiles": [
   {
@@ -73,7 +73,7 @@
     },
     {
      "type": "note",
-     "text": "Alojamiento: Google Firebase, región europe-west6 (Zúrich). Las reglas de seguridad garantizan que solo tu cuenta pueda leer o modificar tus datos. Google actúa por cuenta nuestra según sus condiciones de privacidad (firebase.google.com/support/privacy). El servidor de Cursus (Cloudflare Workers) comprueba tu acceso y, a petición tuya, transmite a tu cuenta las solicitudes del conector de Claude; solo conserva tu identificador de cuenta y la prueba de compra asociada, nunca tus deberes."
+     "text": "Alojamiento: Google Firebase, región europe-west6 (Zúrich). Las reglas de seguridad garantizan que solo tu cuenta pueda leer o modificar tus datos. Google actúa por cuenta nuestra según sus condiciones de privacidad (firebase.google.com/support/privacy). El servidor de Cursus (Cloudflare Workers) comprueba tu acceso y, a petición tuya, transmite a tu cuenta las solicitudes del conector de la IA que elegiste (Claude, ChatGPT…); solo conserva tu identificador de cuenta y la prueba de compra asociada, nunca tus deberes."
     }
    ]
   },

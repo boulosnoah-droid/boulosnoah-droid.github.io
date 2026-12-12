@@ -1,6 +1,6 @@
 {
  "title": "Informativa sulla privacy",
- "updated": "7 ottobre 2026",
+ "updated": "11 dicembre 2026",
  "lead": "Cursus è fatto per aiutarti a organizzarti, non per raccogliere i tuoi dati. Ecco, in modo semplice, cosa viene salvato, dove e perché.",
  "tiles": [
   {
@@ -73,7 +73,7 @@
     },
     {
      "type": "note",
-     "text": "Hosting: Google Firebase, regione europe-west6 (Zurigo). Le regole di sicurezza garantiscono che solo il tuo account possa leggere o modificare i tuoi dati. Google agisce per nostro conto secondo le sue condizioni sulla privacy (firebase.google.com/support/privacy). Il server di Cursus (Cloudflare Workers) verifica il tuo accesso e, su tua richiesta, inoltra al tuo account le richieste del connettore Claude; conserva solo l'identificativo dell'account e la relativa prova di acquisto, mai i tuoi compiti."
+     "text": "Hosting: Google Firebase, regione europe-west6 (Zurigo). Le regole di sicurezza garantiscono che solo il tuo account possa leggere o modificare i tuoi dati. Google agisce per nostro conto secondo le sue condizioni sulla privacy (firebase.google.com/support/privacy). Il server di Cursus (Cloudflare Workers) verifica il tuo accesso e, su tua richiesta, inoltra al tuo account le richieste del connettore dell'IA che hai scelto (Claude, ChatGPT…); conserva solo l'identificativo dell'account e la relativa prova di acquisto, mai i tuoi compiti."
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "title": "Privacybeleid",
- "updated": "7 oktober 2026",
+ "updated": "11 december 2026",
  "lead": "Cursus is gemaakt om je te helpen organiseren, niet om je gegevens te verzamelen. Hier staat eenvoudig wat er wordt opgeslagen, waar en waarom.",
  "tiles": [
   {
@@ -73,7 +73,7 @@
     },
     {
      "type": "note",
-     "text": "Hosting: Google Firebase, regio europe-west6 (Zürich). Beveiligingsregels zorgen ervoor dat alleen jouw account je gegevens kan lezen of wijzigen. Google handelt namens ons volgens zijn privacyvoorwaarden (firebase.google.com/support/privacy). De Cursus-server (Cloudflare Workers) controleert je toegang en stuurt op jouw verzoek de aanvragen van de Claude-connector door naar je account; hij bewaart alleen je account-ID en het bijbehorende aankoopbewijs, nooit je huiswerk."
+     "text": "Hosting: Google Firebase, regio europe-west6 (Zürich). Beveiligingsregels zorgen ervoor dat alleen jouw account je gegevens kan lezen of wijzigen. Google handelt namens ons volgens zijn privacyvoorwaarden (firebase.google.com/support/privacy). De Cursus-server (Cloudflare Workers) controleert je toegang en stuurt op jouw verzoek de aanvragen van de connector van de AI die je kiest (Claude, ChatGPT…) door naar je account; hij bewaart alleen je account-ID en het bijbehorende aankoopbewijs, nooit je huiswerk."
     }
    ]
   },

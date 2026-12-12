@@ -1,6 +1,6 @@
 {
  "title": "Privacy Policy",
- "updated": "October 7, 2026",
+ "updated": "December 11, 2026",
  "lead": "Cursus is made to help you get organised, not to collect your data. Here is, simply, what is stored, where, and why.",
  "tiles": [
   {
@@ -73,7 +73,7 @@
     },
     {
      "type": "note",
-     "text": "Hosting: Google Firebase, europe-west6 region (Zurich). Security rules ensure only your account can read or change your data. Google acts on our behalf under its privacy terms (firebase.google.com/support/privacy). The Cursus server (Cloudflare Workers) checks your access and, at your request, relays the requests of the Claude connector to your account; it keeps only your account identifier and the linked proof of purchase, never your homework."
+     "text": "Hosting: Google Firebase, europe-west6 region (Zurich). Security rules ensure only your account can read or change your data. Google acts on our behalf under its privacy terms (firebase.google.com/support/privacy). The Cursus server (Cloudflare Workers) checks your access and, at your request, relays the requests of the connector of the AI you chose (Claude, ChatGPT…) to your account; it keeps only your account identifier and the linked proof of purchase, never your homework."
     }
    ]
   },

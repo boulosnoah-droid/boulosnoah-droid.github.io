@@ -33,6 +33,18 @@
   <meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
+  <script>
+    // « Installer Cursus » (Chrome, Edge) : on garde l'offre du navigateur pour le bouton des Réglages.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.cursusInstall = e;
+      if (window.cursusInstallChanged) window.cursusInstallChanged();
+    });
+    window.addEventListener('appinstalled', function () {
+      window.cursusInstall = null;
+      if (window.cursusInstallChanged) window.cursusInstallChanged();
+    });
+  </script>
 </head>
 <body style="background:#F6F6F4">
   <!--

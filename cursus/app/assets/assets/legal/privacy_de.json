@@ -1,6 +1,6 @@
 {
  "title": "Datenschutzerklärung",
- "updated": "7. Oktober 2026",
+ "updated": "11. Dezember 2026",
  "lead": "Cursus soll dir helfen, dich zu organisieren – nicht deine Daten sammeln. Hier steht ganz einfach, was gespeichert wird, wo und warum.",
  "tiles": [
   {
@@ -73,7 +73,7 @@
     },
     {
      "type": "note",
-     "text": "Hosting: Google Firebase, Region europe-west6 (Zürich). Sicherheitsregeln stellen sicher, dass nur dein Konto deine Daten lesen oder ändern kann. Google handelt in unserem Auftrag gemäß seinen Datenschutzbedingungen (firebase.google.com/support/privacy). Der Cursus-Server (Cloudflare Workers) prüft deinen Zugang und leitet auf deinen Wunsch die Anfragen des Claude-Connectors an dein Konto weiter; er speichert nur deine Konto-Kennung und den zugehörigen Kaufnachweis, nie deine Hausaufgaben."
+     "text": "Hosting: Google Firebase, Region europe-west6 (Zürich). Sicherheitsregeln stellen sicher, dass nur dein Konto deine Daten lesen oder ändern kann. Google handelt in unserem Auftrag gemäß seinen Datenschutzbedingungen (firebase.google.com/support/privacy). Der Cursus-Server (Cloudflare Workers) prüft deinen Zugang und leitet auf deinen Wunsch die Anfragen des Connectors der von dir gewählten KI (Claude, ChatGPT…) an dein Konto weiter; er speichert nur deine Konto-Kennung und den zugehörigen Kaufnachweis, nie deine Hausaufgaben."
     }
    ]
   },

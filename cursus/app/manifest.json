@@ -1,7 +1,11 @@
 {
     "name": "Cursus – Devoirs et examens",
     "short_name": "Cursus",
+    "id": "/cursus/app/",
     "start_url": ".",
+    "scope": ".",
+    "lang": "fr",
+    "categories": ["education", "productivity"],
     "display": "standalone",
     "background_color": "#F6F6F4",
     "theme_color": "#F6F6F4",
