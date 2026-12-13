@@ -132,14 +132,34 @@ a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
   }
   // L'app ne s'est pas ouverte (pas installée, ou lien bloqué) : on le dit et
   // on propose l'App Store / Google Play (et Safari dans un navigateur intégré).
-  if(ios&&embedded){
-    var safari='x-safari-'+location.href;
-    inapp.innerHTML=en
-      ?'Opened inside another app? Tap <b>⋯</b> then <b>Open in Safari</b>, or <a href="'+safari+'">open this page in Safari</a>.'
-      :'Ouvert dans une autre app (Snapchat, Instagram…) ? Touche <b>⋯</b> puis <b>Ouvrir dans Safari</b>, ou <a href="'+safari+'">ouvre cette page dans Safari</a>.';
+  // Navigateur intégré : on explique tout de suite comment passer dans le vrai
+  // navigateur (là, le bouton ouvre Cursus), avec un bouton « Copier le lien ».
+  var appName=(ua.match(/Snapchat|Instagram|TikTok|musical_ly|WhatsApp|LinkedInApp|Twitter|Line\//i)||[''])[0]
+    .replace(/musical_ly/i,'TikTok').replace(/\/$/,'').replace(/LinkedInApp/i,'LinkedIn')||(/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':'');
+  function showInapp(strong){
+    var nav=ios?'Safari':(android?'Chrome':(en?'your browser':'ton navigateur'));
+    var esc=ios?'x-safari-'+location.href
+      :(android?'intent://'+location.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':'');
+    var who=appName||(en?'this app':'cette app');
+    inapp.innerHTML=(strong?(en?'<b>'+who+' blocks opening Cursus.</b> ':'<b>'+who+' bloque l\'ouverture de Cursus.</b> '):'')
+      +(en?'Open this page in <b>'+nav+'</b>: tap <b>'+(android?'⋮':'⋯')+'</b> then <b>Open in '+(ios?'Safari':'browser')+'</b>'
+          +(esc?', or <a href="'+esc+'">open it in '+nav+'</a>':'')+'. Or copy the link and paste it in '+nav+'.'
+         :'Ouvre cette page dans <b>'+nav+'</b> : touche <b>'+(android?'⋮':'⋯')+'</b> puis <b>Ouvrir dans '+(ios?'Safari':'le navigateur')+'</b>'
+          +(esc?', ou <a href="'+esc+'">ouvre-la dans '+nav+'</a>':'')+'. Ou copie le lien et colle-le dans '+nav+'.')
+      +'<br><button class="button" id="copy" type="button" style="margin-top:12px;padding:10px 18px;font-size:15px">'+(en?'Copy link':'Copier le lien')+'</button>';
     inapp.hidden=false;
+    document.getElementById('copy').addEventListener('click',function(){
+      var b=this, url=location.href;
+      function ok(){b.textContent=en?'Link copied ✓':'Lien copié ✓';}
+      function old(){var a=document.createElement('textarea');a.value=url;a.style.position='fixed';a.style.opacity='0';
+        document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();}
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok,old); else old();
+    });
   }
-  if(ios||mac){
+  if(embedded&&(ios||android)) showInapp(false);
+  if(q.get('go')==='1'&&!embedded&&(ios||android)) setTimeout(function(){location.href=open.href;},300);
+  var tried=false;
+  if(ios||mac||(android&&embedded)){
     open.addEventListener('click',function(){
       var left=false;
       function gone(){left=true;}
@@ -148,11 +168,16 @@ a.plat:hover{box-shadow:inset 0 0 0 1px var(--line)}
       window.addEventListener('blur',gone,{once:true});
       setTimeout(function(){
         if(left||document.hidden) return;
+        if(embedded&&(ios||android)&&!tried){tried=true;var u=new URL(location.href);u.searchParams.set('go','1');
+          location.href=ios?'x-safari-'+u.href
+            :'intent://'+u.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+          setTimeout(function(){if(!document.hidden)showInapp(true);},1200);return;}
+        if(embedded){showInapp(true);return;}
         noapp.innerHTML=en
           ?'Nothing opened? <a href="'+store+'">Get Cursus on the App Store</a>'+(mac?' or use the web version below.':'.')
           :'Rien ne s\'ouvre ? <a href="'+store+'">Installe Cursus depuis l\'App Store</a>'+(mac?' ou utilise la version web ci-dessous.':'.');
         noapp.hidden=false;
-      },1600);
+      },900);
     });
   }
   if(en){
